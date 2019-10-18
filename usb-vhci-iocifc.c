@@ -20,7 +20,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-#define DEBUG
+// #define DEBUG
 
 #include <linux/module.h>
 #include <linux/kernel.h>
@@ -34,6 +34,7 @@
 #include <linux/platform_device.h>
 #include <linux/usb.h>
 #include <linux/fs.h>
+#include <linux/uaccess.h>
 
 #include "usb-vhci-hcd.h"
 
