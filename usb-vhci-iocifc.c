@@ -208,7 +208,7 @@ static int ioc_register(struct file *file, struct usb_vhci_ioc_register __user *
 	file->private_data = vdev;
 
 	// copy id to user space
-	__put_user(usb_vhci_dev_id(vdev), &arg->id);
+	put_user(usb_vhci_dev_id(vdev), &arg->id);
 
 	// copy bus-id to user space
 	dname = usb_vhci_dev_name(vdev);
@@ -217,14 +217,14 @@ static int ioc_register(struct file *file, struct usb_vhci_ioc_register __user *
 	if(copy_to_user(arg->bus_id, dname, i))
 	{
 		vhci_printk(KERN_WARNING, "Failed to copy bus_id to userspace.\n");
-		__put_user('\0', arg->bus_id);
+		put_user('\0', arg->bus_id);
 	}
 	// make sure the last character is null
-	__put_user('\0', arg->bus_id + i);
+	put_user('\0', arg->bus_id + i);
 
 	usbbusnum = usb_vhci_dev_busnum(vdev);
 	vhci_printk(KERN_INFO, "Usb bus #%d\n", usbbusnum);
-	__put_user(usbbusnum, &arg->usb_busnum);
+	put_user(usbbusnum, &arg->usb_busnum);
 
 	return 0;
 }
@@ -360,8 +360,8 @@ static int ioc_fetch_work(struct usb_vhci_hcd *vhc, struct usb_vhci_ioc_work __u
 		handle = (u64)(unsigned long)urbp->urb;
 		list_move_tail(&urbp->urbp_list, &vhc->urbp_list_canceling);
 		spin_unlock_irqrestore(&vhc->lock, flags);
-		__put_user(USB_VHCI_WORK_TYPE_CANCEL_URB, &arg->type);
-		__put_user(handle, &arg->handle);
+		put_user(USB_VHCI_WORK_TYPE_CANCEL_URB, &arg->type);
+		put_user(handle, &arg->handle);
 		return 0;
 	}
 
@@ -383,11 +383,11 @@ static int ioc_fetch_work(struct usb_vhci_hcd *vhc, struct usb_vhci_ioc_work __u
 #ifdef DEBUG
 				if(debug_output) dev_dbg(dev, "cmd=USB_VHCI_HCD_IOCFETCHWORK [work=PORT_STAT port=%d status=0x%04x change=0x%04x]\n", (int)(port + 1), (int)port_stat.port_status, (int)port_stat.port_change);
 #endif
-				__put_user(USB_VHCI_WORK_TYPE_PORT_STAT, &arg->type);
-				__put_user(port + 1, &arg->work.port.index);
-				__put_user(port_stat.port_status, &arg->work.port.status);
-				__put_user(port_stat.port_change, &arg->work.port.change);
-				__put_user(port_stat.port_flags, &arg->work.port.flags);
+				put_user(USB_VHCI_WORK_TYPE_PORT_STAT, &arg->type);
+				put_user(port + 1, &arg->work.port.index);
+				put_user(port_stat.port_status, &arg->work.port.status);
+				put_user(port_stat.port_change, &arg->work.port.change);
+				put_user(port_stat.port_flags, &arg->work.port.flags);
 				return 0;
 			}
 		}
@@ -456,8 +456,8 @@ repeat:
 		list_move_tail(&urbp->urbp_list, &vhc->urbp_list_fetched);
 		spin_unlock_irqrestore(&vhc->lock, flags);
 
-		__put_user(USB_VHCI_WORK_TYPE_PROCESS_URB, &arg->type);
-		__put_user(handle, &arg->handle);
+		put_user(USB_VHCI_WORK_TYPE_PROCESS_URB, &arg->type);
+		put_user(handle, &arg->handle);
 		if(unlikely(__copy_to_user(&arg->work.urb, &urb, sizeof urb)))
 			return -EFAULT;
 		return 0;
@@ -1025,7 +1025,7 @@ static struct file_operations fops = {
 };
 
 #ifdef DEBUG
-static ssize_t show_debug_output(struct device_driver *drv, char *buf)
+static ssize_t debug_output_show(struct device_driver *drv, char *buf)
 {
 	if(buf != NULL)
 	{
@@ -1040,7 +1040,7 @@ static ssize_t show_debug_output(struct device_driver *drv, char *buf)
 	return 1;
 }
 
-static ssize_t store_debug_output(struct device_driver *drv, const char *buf, size_t count)
+static ssize_t debug_output_store(struct device_driver *drv, const char *buf, size_t count)
 {
 	if(count != 1 || buf == NULL) return -EINVAL;
 	switch(*buf)
@@ -1053,7 +1053,7 @@ static ssize_t store_debug_output(struct device_driver *drv, const char *buf, si
 	return -EINVAL;
 }
 
-static DRIVER_ATTR(debug_output, S_IRUSR | S_IWUSR, show_debug_output, store_debug_output);
+static DRIVER_ATTR_RW(debug_output);
 #endif
 
 static struct platform_driver vhci_iocifc_driver = {
