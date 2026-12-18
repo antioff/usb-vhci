@@ -22,6 +22,7 @@
 
 // #define DEBUG
 
+#include <linux/version.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/delay.h>
@@ -217,7 +218,7 @@ static int ioc_register(struct file *file, struct usb_vhci_ioc_register __user *
 	if(copy_to_user(arg->bus_id, dname, i))
 	{
 		vhci_printk(KERN_WARNING, "Failed to copy bus_id to userspace.\n");
-		put_user('\0', arg->bus_id);
+		put_user('\0', &arg->bus_id[0]);
 	}
 	// make sure the last character is null
 	put_user('\0', arg->bus_id + i);
@@ -1070,7 +1071,10 @@ static void vhci_iocifc_device_release(struct device *dev)
 static int vhci_iocifc_major;
 
 static struct class vhci_iocifc_class = {
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,4,0)
+	/* struct class has no owner since 6.4 */
 	.owner = THIS_MODULE,
+#endif
 	.name = driver_name
 };
 

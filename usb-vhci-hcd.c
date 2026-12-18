@@ -21,6 +21,7 @@
 
 // #define DEBUG
 
+#include <linux/version.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/delay.h>
@@ -1022,9 +1023,20 @@ static int vhci_hcd_resume(struct platform_device *pdev)
 	return 0;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,11,0)
+/* since 6.11 platform_driver.remove returns void */
+static void vhci_hcd_remove_void(struct platform_device *pdev)
+{
+	vhci_hcd_remove(pdev);
+}
+#define VHCI_HCD_REMOVE vhci_hcd_remove_void
+#else
+#define VHCI_HCD_REMOVE vhci_hcd_remove
+#endif
+
 static struct platform_driver vhci_hcd_driver = {
 	.probe      = vhci_hcd_probe,
-	.remove     = vhci_hcd_remove,
+	.remove     = VHCI_HCD_REMOVE,
 	.suspend    = vhci_hcd_suspend,
 	.resume     = vhci_hcd_resume,
 	.driver     = {
