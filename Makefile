@@ -30,6 +30,8 @@ DIST_DIRS = patch test
 DIST_FILES = AUTHORS ChangeLog COPYING INSTALL Makefile NEWS README TODO usb-vhci-hcd.c usb-vhci-iocifc.c usb-vhci-hcd.h usb-vhci.h usb-vhci-dump-urb.c patch/Kconfig.patch test/Makefile test/test.c
 
 obj-m := $(OBJS)
+# kbuild 6.15+ не понимает EXTRA_CFLAGS: передать те же флаги через ccflags-y
+ccflags-y += $(EXTRA_CFLAGS)
 
 default: $(CONF_H)
 	make -C $(KDIR) SUBDIRS=$(PWD) PWD=$(PWD) BUILD_PREFIX=$(BUILD_PREFIX) KDIR=$(KDIR) KVERSION=$(KVERSION) modules
