@@ -41,13 +41,13 @@
 ## Сборка и выкладка
 
 ```bash
-cd ~/claude-desktop/git/RPM/usb-vhci
+cd ~/aflinux/git/RPM/usb-vhci
 git checkout afalina
-~/claude-desktop/git/RPM/build-gear.sh usb-vhci
+~/aflinux/git/RPM/build-gear.sh usb-vhci
 ```
 
-rpm попадают в `~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в
-`~/claude-desktop/repo/srpm`, индексы пересобираются, ветки и теги уходят
+rpm попадают в `~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в
+`~/aflinux/repo/srpm`, индексы пересобираются, ветки и теги уходят
 на GitHub.
 
 Установка на машине (от root):
@@ -69,7 +69,7 @@ modprobe -a usb-vhci-hcd usb-vhci-iocifc && ls /dev/usb-vhci
 с новым ядром.
 
 ```bash
-cd ~/claude-desktop/git/RPM/usb-vhci
+cd ~/aflinux/git/RPM/usb-vhci
 ./update-sources.sh          # сверить версии ядер в spec с p11
 ./update-sources.sh -c       # то же + gear-commit, тег, сборка и выкладка
 ```
