@@ -1,4 +1,4 @@
-# usb-vhci для AfLinux: драйвер виртуального USB-хоста (VHCI) для ядер p11
+# usb-vhci для AltLinux: драйвер виртуального USB-хоста (VHCI) для ядер p11
 
 Клон gear-репозитория ALT `https://git.altlinux.org/gears/u/usb-vhci.git`.
 Ветка **`afalina`** = тег ALT `1.15-alt2` + наши коммиты:
@@ -25,7 +25,7 @@
 
 | Пакет | Содержимое |
 |---|---|
-| `kernel-modules-usb-vhci-6.12` | `usb-vhci-hcd.ko`, `usb-vhci-iocifc.ko` в `/lib/modules/<ядро 6.12>/misc` (ядро образа AfLinux) |
+| `kernel-modules-usb-vhci-6.12` | `usb-vhci-hcd.ko`, `usb-vhci-iocifc.ko` в `/lib/modules/<ядро 6.12>/misc` (ядро образа AltLinux) |
 | `kernel-modules-usb-vhci-6.18` | то же для ядра 6.18 |
 | `kernel-source-usb-vhci` | архив исходников в `/usr/src/kernel/sources` для сборки под своё ядро |
 

@@ -1,4 +1,4 @@
-# usb-vhci (AfLinux fork of the ALT gear repo usb-vhci): USB Virtual Host
+# usb-vhci (AltLinux fork of the ALT gear repo usb-vhci): USB Virtual Host
 # Controller kernel driver, kernel source package plus ready-built modules
 # for the p11 kernel flavours 6.12 and 6.18.
 #
@@ -21,8 +21,8 @@
 #
 # Maintainer notes and update procedure: README-AFALINA.md.
 # -------------------------------------------------------------------------
-# Форк gear ALT usb-vhci для AfLinux: исходники модуля (kernel-source) и
-# готовые модули для ядер p11 6.12 (ядро образа AfLinux) и 6.18.
+# Форк gear ALT usb-vhci для AltLinux: исходники модуля (kernel-source) и
+# готовые модули для ядер p11 6.12 (ядро образа AltLinux) и 6.18.
 # Модули нужны эмулятору ключей HASP usbhasp (через libusb_vhci).
 #
 # Версии ядер ниже ставит ./update-sources.sh по apt p11. Модуль
@@ -31,7 +31,7 @@
 # модуль по Provides kernel-modules-usb-vhci-<версия>-<flavour>-<релиз>.
 # В комментариях spec не пишем знак процента: rpm раскрывает макросы и в них.
 
-# ядро 6.12 (ядро образа AfLinux на p11)
+# ядро 6.12 (ядро образа AltLinux на p11)
 %define k612_ver 6.12.120
 %define k612_rel alt1
 # ядро 6.18
