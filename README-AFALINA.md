@@ -35,8 +35,8 @@
 модуль по Provides `kernel-modules-usb-vhci-<версия>-<flavour>-<релиз>`.
 
 Пользователи модуля: библиотека `libusb_vhci` и эмулятор ключей HASP
-`usbhasp` (отдельные gear-репозитории рядом). `usbhasp.service` сам
-загружает модули (`modprobe -a usb-vhci-hcd usb-vhci-iocifc`).
+`usbhasp-vhci` (репозиторий `usbhasp`, ветка `vhci_version`; основному
+пакету `usbhasp` модуль не нужен). `usbhasp-vhci.service` сам загружает модули (`modprobe -a usb-vhci-hcd usb-vhci-iocifc`).
 
 ## Сборка и выкладка
 
@@ -107,4 +107,4 @@ git merge <тег ALT>
 
 Модули собираются в hasher, но загрузить их там нельзя. После установки
 на машину с ядром 6.12 проверить `modprobe`, наличие `/dev/usb-vhci` и
-`systemctl start usbhasp` с ключом в `/etc/usbhaspkey/`.
+`systemctl start usbhasp-vhci` с ключом в `/etc/usbhaspkey/`.
