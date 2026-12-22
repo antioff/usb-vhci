@@ -21,6 +21,84 @@
 
 Ветки ALT (`sisyphus`, `p10`) не трогаем, все правки только в `afalina`.
 
+## Описание программы
+
+### Что это и для чего
+
+Два модуля ядра, которые создают виртуальный USB-контроллер. К нему программы
+подключают вымышленные USB-устройства через библиотеку `libusb_vhci`.
+
+| Модуль | Что делает |
+|---|---|
+| `usb-vhci-hcd` | сам виртуальный контроллер |
+| `usb-vhci-iocifc` | устройство `/dev/usb-vhci` для программ |
+
+Не путайте со штатным модулем ядра `vhci-hcd`: тот служит протоколу USB/IP. Для
+эмулятора `usbhasp` из этого репозитория пакетов нужен штатный, а не этот.
+
+### Установка
+
+От root, под своё ядро:
+
+```bash
+uname -r
+apt-get update && apt-get install kernel-modules-usb-vhci-6.12
+```
+
+Для ядра 6.18 пакет `kernel-modules-usb-vhci-6.18`.
+
+### Настройка
+
+Параметров у модулей нет. Загружать при старте системы (от root):
+
+```bash
+printf 'usb-vhci-hcd\nusb-vhci-iocifc\n' > /etc/modules-load.d/usb-vhci.conf
+```
+
+Модуль собран под одну версию ядра. После обновления ядра обновите и пакет:
+`update-kernel` делает это сам, если новая сборка модуля уже есть в репозитории.
+
+### Как пользоваться
+
+1. Загрузить модули.
+2. Проверить `/dev/usb-vhci`.
+3. Запустить программу на `libusb_vhci`. Её устройство появится в `lsusb`.
+
+### Примеры
+
+Загрузить, проверить, выгрузить (от root):
+
+```bash
+modprobe -a usb-vhci-hcd usb-vhci-iocifc
+ls -l /dev/usb-vhci
+modprobe -r usb-vhci-iocifc usb-vhci-hcd
+```
+
+Собрать модуль под другое ядро из `kernel-source-usb-vhci`: архив лежит в
+`/usr/src/kernel/sources`, нужны заголовки ядра (`kernel-headers-modules-*`).
+
+```bash
+tar xf /usr/src/kernel/sources/*usb-vhci*.tar* -C ~/build
+make -C /lib/modules/$(uname -r)/build M=$(ls -d ~/build/*usb-vhci*) modules
+```
+
+### Быстрые команды
+
+```bash
+lsmod | grep usb_vhci                         # загружены ли модули
+rpm -q kernel-modules-usb-vhci-6.12           # какая сборка стоит
+modprobe -n -v usb-vhci-hcd                   # есть ли модуль под текущее ядро
+dmesg | grep -i vhci                          # сообщения ядра
+```
+
+`modprobe: module not found`: работает ядро другой версии, чем та, под которую
+собран пакет.
+
+### Что проверено
+
+Имена модулей и файлов сверены с пакетом. Загрузка на живой машине и сборка под
+чужое ядро не проверялись.
+
 ## Что даёт пакет
 
 | Пакет | Содержимое |
