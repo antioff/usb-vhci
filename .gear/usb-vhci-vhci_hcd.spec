@@ -32,10 +32,10 @@
 # В комментариях spec не пишем знак процента: rpm раскрывает макросы и в них.
 
 # ядро 6.12 (ядро образа AltLinux на p11)
-%define k612_ver 6.12.120
+%define k612_ver 6.12.121
 %define k612_rel alt1
 # ядро 6.18
-%define k618_ver 6.18.66
+%define k618_ver 6.18.67
 %define k618_rel alt1
 
 %define kdir612 /lib/modules/%k612_ver-6.12-%k612_rel
@@ -43,7 +43,7 @@
 
 Name: usb-vhci
 Version: 1.15
-Release: alt2.afalina1
+Release: alt2.afalina2
 
 Summary: USB Virtual Host Controller Driver (VHCI)
 License: GPLv2
@@ -121,6 +121,9 @@ install -pm0644 ../build-6.18/usb-vhci-hcd.ko ../build-6.18/usb-vhci-iocifc.ko %
 %kdir618/misc/usb-vhci-iocifc.ko
 
 %changelog
+* Sun Dec 27 2026 antioff <nobody@altlinux.org> 1.15-alt2.afalina2
+- rebuild for kernels 6.12=6.12.121-alt1 6.18=6.18.67-alt1
+
 * Fri Dec 18 2026 antioff <nobody@altlinux.org> 1.15-alt2.afalina1
 - Fixed build on 6.4+ and 6.11+ kernels.
 - Build ready modules kernel-modules-usb-vhci-6.12 (6.12.120-alt1)
